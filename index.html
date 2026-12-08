@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>Forever Us ❤️</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Georgia,serif;
+  background:linear-gradient(145deg,#fff0f5,#fce4ec,#fff7f9);
+  color:#77354e;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.page{
+  display:none;
+  min-height:100vh;
+  padding:35px 22px;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.page.active{display:flex}
+.content{width:100%;max-width:460px;margin:auto}
+.heart{font-size:55px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+h1{font-size:35px;margin:18px 0;color:#b33d68}
+h2{font-size:27px;margin:18px 0;color:#b33d68}
+p{font-size:17px;line-height:1.9;margin:18px 0}
+.card{
+ background:#ffffffc9;
+ padding:28px 22px;
+ border-radius:25px;
+ box-shadow:0 10px 35px #b85b7930;
+ border:1px solid #fff;
+}
+input{
+ width:100%;padding:15px;border-radius:15px;
+ border:1px solid #e9a9bf;
+ margin:15px 0;font-size:17px;text-align:center;
+ background:white;
+}
+button{
+ border:0;border-radius:30px;padding:14px 27px;
+ margin:8px;background:#c94d78;color:white;
+ font-size:16px;cursor:pointer;
+ transition:.3s;
+}
+button:hover{transform:scale(1.05)}
+.secondary{background:#e9a9bf;color:#71344c}
+.rose{font-size:38px;margin:15px}
+.photo{
+ background:linear-gradient(135deg,#f9c9d9,#fff);
+ border-radius:20px;padding:25px;margin:12px 0;
+ font-size:38px;
+}
+.small{font-size:13px;color:#a56a80}
+#noBtn{background:#dba2b7}
+#message{min-height:55px;font-style:italic}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<section class="page active" id="lock">
+<div class="content card">
+<div class="heart">🔐</div>
+<h1>Only For You ❤️</h1>
+<p>एक छोटी सी दुनिया बनाई है सिर्फ तुम्हारे लिए।</p>
+<p>अपना Secret Password डालो।</p>
+<input id="password" type="password" placeholder="Enter Secret Password">
+<button onclick="unlock()">Open My Heart ❤️</button>
+<p id="error" class="small"></p>
+</div>
+</section>
+
+<!-- PAGE 1 -->
+<section class="page" id="p1">
+<div class="content card">
+<div class="heart">🎂</div>
+<h1>Happy Birthday Princess!</h1>
+<p>आज का दिन मेरे लिए भी बहुत खास है, क्योंकि आज उस इंसान का जन्मदिन है जो मेरी जिंदगी में बहुत मायने रखती है।</p>
+<p>तुम हमेशा मुस्कुराती रहो, तुम्हारे सारे सपने पूरे हों। ❤️</p>
+<div class="rose">🌹✨🌹</div>
+<button onclick="next(2)">आगे देखो ❤️</button>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+<div class="content card">
+<div class="heart">📸</div>
+<h1>Our Little Memories</h1>
+<p>कुछ पल छोटे होते हैं, लेकिन उनकी यादें जिंदगी भर साथ रहती हैं।</p>
+<div class="photo">🌸 📷 🌸</div>
+<div class="photo">💗 हमारी प्यारी यादें 💗</div>
+<p>यहाँ हमारी 5-6 पसंदीदा तस्वीरें रहेंगी।</p>
+<button onclick="next(3)">एक बात कहूँ? ❤️</button>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+<div class="content card">
+<div class="heart">🥺</div>
+<h1>हमारी छोटी-छोटी लड़ाइयाँ</h1>
+<p>हाँ, हमारे बीच लड़ाइयाँ होती हैं। कभी गुस्सा, कभी नाराजगी और कभी गलतफहमियाँ भी।</p>
+<p>लेकिन मैं चाहता हूँ कि हम गुस्से में एक-दूसरे को चोट पहुँचाने के बजाय बैठकर बात करना सीखें।</p>
+<p>मुझे परफेक्ट रिश्ता नहीं चाहिए, मुझे ऐसा रिश्ता चाहिए जिसमें प्यार के साथ इज्जत, भरोसा और वफादारी भी हो। ❤️</p>
+<button onclick="next(4)">अगला सरप्राइज़ 💌</button>
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+<div class="content card">
+<div class="heart">💌</div>
+<h1>एक छोटी सी बात</h1>
+<p>मैं तुम्हें हर दिन कुछ नया महसूस करवाना चाहता हूँ।</p>
+<p>तुम अपनी पहचान, अपने सपने और अपनी खुशियाँ कभी मत भूलना। मैं चाहता हूँ कि हम दोनों एक-दूसरे को बेहतर इंसान बनने में मदद करें।</p>
+<p id="message">तुम्हारी मुस्कान मेरी पसंदीदा चीजों में से एक है। ❤️</p>
+<button class="secondary" onclick="newMessage()">एक और प्यारी बात ✨</button>
+<button onclick="next(5)">आखिरी सवाल ❤️</button>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+<div class="content card">
+<div class="heart">💝</div>
+<h1>एक सवाल है...</h1>
+<p>क्या हम अपने रिश्ते में प्यार, भरोसा, इज्जत और वफादारी के साथ नई-नई खूबसूरत यादें बनाएँगे?</p>
+<h2>Will You? ❤️</h2>
+<button id="yesBtn" onclick="finish()">YES ❤️</button>
+<button id="noBtn" onclick="shrinkNo()">NO 🙈</button>
+<p id="finalMsg"></p>
+</div>
+</section>
+
+<script>
+const SECRET="1432";
+
+function show(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function unlock(){
+ if(document.getElementById("password").value===SECRET){
+   show("p1");
+ }else{
+   document.getElementById("error").textContent="गलत पासवर्ड, फिर से कोशिश करो ❤️";
+ }
+}
+
+function next(n){
+ show("p"+n);
+}
+
+const messages=[
+"तुम्हारी खुशी मेरे लिए बहुत मायने रखती है। ❤️",
+"तुम जैसी हो, वैसी ही खूबसूरत हो। 🌸",
+"अपने सपनों को कभी छोटा मत समझना। 💗",
+"हमेशा अपनी मुस्कान संभालकर रखना। 🥰",
+"हमारा रिश्ता हमेशा सम्मान और भरोसे से भरा रहे। ❤️"
+];
+
+function newMessage(){
+ const m=messages[Math.floor(Math.random()*messages.length)];
+ document.getElementById("message").textContent=m;
+}
+
+let noSize=1;
+let yesSize=1;
+
+function shrinkNo(){
+ noSize*=0.65;
+ yesSize*=1.25;
+ document.getElementById("noBtn").style.transform="scale("+noSize+")";
+ document.getElementById("yesBtn").style.transform="scale("+yesSize+")";
+ if(noSize<0.12){
+   document.getElementById("noBtn").style.display="none";
+ }
+}
+
+function finish(){
+ document.querySelector(".content",document.getElementById("p5"));
+ document.getElementById("finalMsg").innerHTML=
+ "बस यही चाहता हूँ कि तुम्हारी जिंदगी हमेशा खुशियों से भरी रहे। ❤️<br>Happy Birthday, My Princess! 🌹";
+ document.getElementById("yesBtn").style.display="none";
+}
+</script>
+</body>
+</html>
